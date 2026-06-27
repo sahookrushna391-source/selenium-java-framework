@@ -22,28 +22,28 @@ public class LeaveTest extends BaseTest {
         leavePage.expectPageLoaded();
     }
 
-    @Test(description = "Leave List page should be accessible from the Leave module")
+    @Test(description = "Leave List page should be accessible from the Leave module",
+          groups = {"smoke", "regression"})
     @Story("Leave List")
     @Severity(SeverityLevel.NORMAL)
-    @Groups({"smoke", "regression"})
     public void shouldDisplayLeaveListPage() {
         leavePage.expectTableHeaderVisible();
     }
 
-    @Test(description = "Leave module URL should contain 'leave'")
+    @Test(description = "Leave module URL should contain 'leave'",
+          groups = {"regression"})
     @Story("Navigation")
     @Severity(SeverityLevel.MINOR)
-    @Groups({"regression"})
     public void shouldHaveCorrectLeaveModuleUrl() {
         Assertions.assertThat(leavePage.getCurrentUrl())
                 .as("Leave module URL")
                 .contains("leave");
     }
 
-    @Test(description = "Leave list should display existing leave records")
+    @Test(description = "Leave list should display existing leave records",
+          groups = {"regression"})
     @Story("Leave List")
     @Severity(SeverityLevel.NORMAL)
-    @Groups({"regression"})
     public void shouldDisplayExistingLeaveRecords() {
         leavePage.openLeaveList();
         int count = leavePage.getLeaveRequestCount();
@@ -52,10 +52,10 @@ public class LeaveTest extends BaseTest {
                 .isGreaterThanOrEqualTo(0);
     }
 
-    @Test(description = "Leave list statuses should only contain known status values")
+    @Test(description = "Leave list statuses should only contain known status values",
+          groups = {"regression"})
     @Story("Leave List")
     @Severity(SeverityLevel.NORMAL)
-    @Groups({"regression"})
     public void shouldHaveValidLeaveStatuses() {
         leavePage.openLeaveList();
         leavePage.getLeaveStatuses().forEach(status ->

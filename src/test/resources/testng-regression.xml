@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="OrangeHRM Regression Suite" parallel="methods" thread-count="3" verbose="1">
+<!--
+  parallel="classes" — each test class runs in its own thread.
+  This avoids shared instance-field race conditions that occur with parallel="methods".
+  Listener is registered here only; BaseTest does NOT use @Listeners to avoid double-firing.
+-->
+<suite name="OrangeHRM Regression Suite" parallel="classes" thread-count="3" verbose="1">
 
     <parameter name="browser" value="chrome"/>
 

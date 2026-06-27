@@ -22,10 +22,10 @@ public class EmployeeTest extends BaseTest {
         pimPage.expectPageLoaded();
     }
 
-    @Test(description = "PIM page should load and display employee list")
+    @Test(description = "PIM page should load and display employee list",
+          groups = {"smoke", "regression"})
     @Story("Employee List")
     @Severity(SeverityLevel.CRITICAL)
-    @Groups({"smoke", "regression"})
     public void shouldLoadPimPageWithEmployeeList() {
         int count = pimPage.getEmployeeCount();
         Assertions.assertThat(count)
@@ -33,10 +33,10 @@ public class EmployeeTest extends BaseTest {
                 .isGreaterThan(0);
     }
 
-    @Test(description = "Should successfully add a new employee")
+    @Test(description = "Should successfully add a new employee",
+          groups = {"regression"})
     @Story("Add Employee")
     @Severity(SeverityLevel.BLOCKER)
-    @Groups({"regression"})
     public void shouldAddNewEmployeeSuccessfully() {
         String firstName = FakerUtils.firstName();
         String lastName = FakerUtils.lastName();
@@ -51,12 +51,11 @@ public class EmployeeTest extends BaseTest {
                    .expectEmployeeName(firstName, lastName);
     }
 
-    @Test(description = "Should search for an employee by first and last name")
+    @Test(description = "Should search for an employee by first and last name",
+          groups = {"regression"})
     @Story("Search Employee")
     @Severity(SeverityLevel.NORMAL)
-    @Groups({"regression"})
     public void shouldSearchEmployeeByName() {
-        // Add a new employee first
         String firstName = FakerUtils.firstName();
         String lastName = FakerUtils.lastName();
 
@@ -65,37 +64,36 @@ public class EmployeeTest extends BaseTest {
                .save()
                .expectPageLoaded();
 
-        // Navigate back to PIM and search
         driver.navigate().back();
         pimPage.expectPageLoaded()
                .searchEmployee(firstName, lastName)
                .expectEmployeeInResults(firstName, lastName);
     }
 
-    @Test(description = "Should show no records when searching with non-existent name")
+    @Test(description = "Should show no records when searching with a non-existent name",
+          groups = {"regression"})
     @Story("Search Employee")
     @Severity(SeverityLevel.NORMAL)
-    @Groups({"regression"})
     public void shouldShowNoRecordsForNonExistentEmployee() {
         pimPage.searchEmployee("ZZZNONEXISTENT", "ZZZZUNKNOWN")
                .expectNoRecordsFound();
     }
 
-    @Test(description = "Should validate required fields on Add Employee form")
+    @Test(description = "Should validate required fields on Add Employee form",
+          groups = {"regression"})
     @Story("Add Employee")
     @Severity(SeverityLevel.NORMAL)
-    @Groups({"regression"})
     public void shouldValidateRequiredFieldsOnAddEmployee() {
         pimPage.clickAddEmployee()
                .expectPageLoaded()
-               .save()   // attempt save without filling anything
+               .submitExpectingError()
                .expectRequiredFieldError();
     }
 
-    @Test(description = "Auto-generated Employee ID should be non-empty")
+    @Test(description = "Auto-generated Employee ID should not be blank",
+          groups = {"regression"})
     @Story("Add Employee")
     @Severity(SeverityLevel.MINOR)
-    @Groups({"regression"})
     public void shouldAutoGenerateEmployeeId() {
         String employeeId = pimPage.clickAddEmployee()
                                    .expectPageLoaded()

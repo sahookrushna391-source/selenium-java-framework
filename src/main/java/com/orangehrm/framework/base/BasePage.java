@@ -1,5 +1,6 @@
 package com.orangehrm.framework.base;
 
+import com.orangehrm.framework.config.ConfigManager;
 import com.orangehrm.framework.config.ConfigReader;
 import com.orangehrm.framework.utils.WaitUtils;
 import org.apache.logging.log4j.LogManager;
@@ -19,7 +20,7 @@ public abstract class BasePage {
 
     protected BasePage(WebDriver driver) {
         this.driver = driver;
-        this.config = ConfigReader.getInstance();
+        this.config = ConfigManager.getInstance();
         this.wait = new WaitUtils(driver, config.explicitWait());
         PageFactory.initElements(driver, this);
     }
@@ -68,10 +69,9 @@ public abstract class BasePage {
     }
 
     protected void clearAndType(WebElement element, String text) {
-        wait.untilVisible(element);
-        element.sendKeys(Keys.CONTROL + "a");
-        element.sendKeys(Keys.DELETE);
-        element.sendKeys(text);
+        WebElement el = wait.untilVisible(element);
+        el.clear();
+        el.sendKeys(text);
     }
 
     protected List<WebElement> waitForListElements(By locator) {

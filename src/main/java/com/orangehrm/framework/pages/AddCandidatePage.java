@@ -69,6 +69,12 @@ public class AddCandidatePage extends BasePage {
         return new RecruitmentPage(driver);
     }
 
+    @Step("Submit form expecting a validation error (stays on same page)")
+    public AddCandidatePage submitExpectingError() {
+        click(saveButton);
+        return this;
+    }
+
     @Step("Verify required field validation error is shown")
     public AddCandidatePage expectRequiredFieldError() {
         WebElement error = wait.untilVisible(By.cssSelector(".oxd-input-field-error-message"));

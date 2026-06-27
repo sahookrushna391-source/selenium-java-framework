@@ -4,6 +4,7 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
+import com.orangehrm.framework.config.ConfigManager;
 import com.orangehrm.framework.config.ConfigReader;
 
 import java.time.LocalDateTime;
@@ -13,7 +14,7 @@ public class ExtentReportManager {
 
     private static ExtentReports extentReports;
     private static final ThreadLocal<ExtentTest> testThread = new ThreadLocal<>();
-    private static final ConfigReader config = ConfigReader.getInstance();
+    private static final ConfigReader config = ConfigManager.getInstance();
 
     private ExtentReportManager() {}
 
@@ -36,7 +37,7 @@ public class ExtentReportManager {
         extentReports.setSystemInfo("Java Version", System.getProperty("java.version"));
     }
 
-    public static ExtentTest createTest(String testName, String description) {
+    public static synchronized ExtentTest createTest(String testName, String description) {
         ExtentTest test = extentReports.createTest(testName, description);
         testThread.set(test);
         return test;
@@ -50,7 +51,7 @@ public class ExtentReportManager {
         testThread.set(test);
     }
 
-    public static void flushReport() {
+    public static synchronized void flushReport() {
         if (extentReports != null) {
             extentReports.flush();
         }

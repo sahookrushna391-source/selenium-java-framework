@@ -1,5 +1,6 @@
 package com.orangehrm.framework.base;
 
+import com.orangehrm.framework.config.ConfigManager;
 import com.orangehrm.framework.config.ConfigReader;
 import com.orangehrm.framework.listeners.ExtentReportManager;
 import com.orangehrm.framework.utils.ScreenshotUtils;
@@ -12,12 +13,12 @@ import org.testng.annotations.*;
 
 import java.io.ByteArrayInputStream;
 
-@Listeners({com.orangehrm.framework.listeners.TestListener.class})
+// Listener is registered via testng XML only — do NOT add @Listeners here to avoid double-firing
 public abstract class BaseTest {
 
     protected WebDriver driver;
     private static final Logger log = LogManager.getLogger(BaseTest.class);
-    protected static final ConfigReader config = ConfigReader.getInstance();
+    protected static final ConfigReader config = ConfigManager.getInstance();
 
     @BeforeSuite(alwaysRun = true)
     public void suiteSetup() {

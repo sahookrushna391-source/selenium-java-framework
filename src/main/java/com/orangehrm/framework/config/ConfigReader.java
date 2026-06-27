@@ -1,19 +1,9 @@
 package com.orangehrm.framework.config;
 
 import org.aeonbits.owner.Config;
-import org.aeonbits.owner.ConfigFactory;
 
 @Config.Sources("classpath:config.properties")
 public interface ConfigReader extends Config {
-
-    private static ConfigReader instance;
-
-    static ConfigReader getInstance() {
-        if (instance == null) {
-            instance = ConfigFactory.create(ConfigReader.class, System.getProperties(), System.getenv());
-        }
-        return instance;
-    }
 
     @Key("base.url")
     String baseUrl();

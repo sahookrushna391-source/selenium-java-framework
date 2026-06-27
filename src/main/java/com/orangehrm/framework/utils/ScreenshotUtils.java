@@ -1,13 +1,12 @@
 package com.orangehrm.framework.utils;
 
-import com.orangehrm.framework.config.ConfigReader;
+import com.orangehrm.framework.config.ConfigManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,7 +32,7 @@ public class ScreenshotUtils {
 
     public static String saveToFile(WebDriver driver, String testName) {
         try {
-            String dir = ConfigReader.getInstance().screenshotDir();
+            String dir = ConfigManager.getInstance().screenshotDir();
             String timestamp = LocalDateTime.now().format(FORMATTER);
             String fileName = sanitize(testName) + "_" + timestamp + ".png";
             Path path = Paths.get(dir, fileName);

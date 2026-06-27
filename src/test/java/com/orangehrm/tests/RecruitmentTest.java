@@ -23,10 +23,10 @@ public class RecruitmentTest extends BaseTest {
         recruitmentPage.expectPageLoaded();
     }
 
-    @Test(description = "Recruitment page should load and display candidate list")
+    @Test(description = "Recruitment page should load and display candidate list",
+          groups = {"smoke", "regression"})
     @Story("Candidate List")
     @Severity(SeverityLevel.CRITICAL)
-    @Groups({"smoke", "regression"})
     public void shouldLoadRecruitmentPageWithCandidates() {
         int count = recruitmentPage.getCandidateCount();
         Assertions.assertThat(count)
@@ -34,20 +34,20 @@ public class RecruitmentTest extends BaseTest {
                 .isGreaterThanOrEqualTo(0);
     }
 
-    @Test(description = "Should validate required fields when saving empty candidate form")
+    @Test(description = "Should validate required fields when saving empty candidate form",
+          groups = {"regression"})
     @Story("Add Candidate")
     @Severity(SeverityLevel.NORMAL)
-    @Groups({"regression"})
     public void shouldValidateRequiredFieldsOnAddCandidate() {
         recruitmentPage.clickAddCandidate()
-                       .saveCandidate()
+                       .submitExpectingError()
                        .expectRequiredFieldError();
     }
 
-    @Test(description = "Should successfully add a new candidate")
+    @Test(description = "Should successfully add a new candidate",
+          groups = {"regression"})
     @Story("Add Candidate")
     @Severity(SeverityLevel.BLOCKER)
-    @Groups({"regression"})
     public void shouldAddNewCandidateSuccessfully() {
         String firstName = FakerUtils.firstName();
         String lastName = FakerUtils.lastName();
@@ -61,10 +61,10 @@ public class RecruitmentTest extends BaseTest {
                        .expectPageLoaded();
     }
 
-    @Test(description = "Recruitment module URL should contain 'recruitment'")
+    @Test(description = "Recruitment module URL should contain 'recruitment'",
+          groups = {"regression"})
     @Story("Navigation")
     @Severity(SeverityLevel.MINOR)
-    @Groups({"regression"})
     public void shouldHaveCorrectRecruitmentUrl() {
         Assertions.assertThat(recruitmentPage.getCurrentUrl())
                 .as("Recruitment module URL")

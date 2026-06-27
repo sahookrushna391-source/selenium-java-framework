@@ -19,19 +19,19 @@ public class LoginTest extends BaseTest {
         loginPage = new LoginPage(driver).open();
     }
 
-    @Test(description = "Admin should login successfully with valid credentials")
+    @Test(description = "Admin should login successfully with valid credentials",
+          groups = {"smoke", "regression"})
     @Story("Valid Login")
     @Severity(SeverityLevel.BLOCKER)
-    @Groups({"smoke", "regression"})
     public void shouldLoginSuccessfullyWithValidCredentials() {
         DashboardPage dashboard = loginPage.loginAsAdmin();
         dashboard.expectDashboardLoaded();
     }
 
-    @Test(description = "Dashboard should show correct admin username after login")
+    @Test(description = "Dashboard should show logged-in admin username",
+          groups = {"regression"})
     @Story("Valid Login")
     @Severity(SeverityLevel.NORMAL)
-    @Groups({"regression"})
     public void shouldShowCorrectUsernameOnDashboard() {
         DashboardPage dashboard = loginPage.loginAsAdmin();
         dashboard.expectDashboardLoaded();
@@ -41,19 +41,20 @@ public class LoginTest extends BaseTest {
                 .isNotEmpty();
     }
 
-    @Test(description = "Login should fail with invalid password", dataProvider = "invalidCredentials")
+    @Test(description = "Login should fail with invalid credentials",
+          dataProvider = "invalidCredentials",
+          groups = {"smoke", "regression"})
     @Story("Invalid Login")
     @Severity(SeverityLevel.CRITICAL)
-    @Groups({"smoke", "regression"})
     public void shouldShowErrorForInvalidCredentials(String username, String password, String expectedError) {
         loginPage.loginWithInvalidCredentials(username, password)
                  .expectErrorMessage(expectedError);
     }
 
-    @Test(description = "Login page should be accessible after logout")
+    @Test(description = "Login page should be accessible after logout",
+          groups = {"regression"})
     @Story("Logout")
     @Severity(SeverityLevel.NORMAL)
-    @Groups({"regression"})
     public void shouldRedirectToLoginAfterLogout() {
         loginPage.loginAsAdmin()
                  .expectDashboardLoaded()
@@ -61,10 +62,10 @@ public class LoginTest extends BaseTest {
                  .expectLoginPageVisible();
     }
 
-    @Test(description = "Login button should be disabled with empty fields")
+    @Test(description = "Empty credentials should show a required error",
+          groups = {"regression"})
     @Story("Form Validation")
     @Severity(SeverityLevel.MINOR)
-    @Groups({"regression"})
     public void shouldShowErrorForEmptyCredentials() {
         loginPage.loginWithInvalidCredentials("", "")
                  .expectErrorMessage("Required");

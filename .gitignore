@@ -1,4 +1,4 @@
-# Maven
+# Maven build output
 target/
 *.class
 
@@ -12,12 +12,13 @@ target/
 .DS_Store
 Thumbs.db
 
-# Test outputs
-screenshots/
-logs/
-reports/
-allure-results/
-allure-report/
+# Test outputs — ignore generated files but preserve directory markers
+screenshots/*
+!screenshots/.gitkeep
+logs/*
+!logs/.gitkeep
+reports/*
+!reports/.gitkeep
 
 # Environment
 *.env

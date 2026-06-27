@@ -1,5 +1,6 @@
 package com.orangehrm.framework.base;
 
+import com.orangehrm.framework.config.ConfigManager;
 import com.orangehrm.framework.config.ConfigReader;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.apache.logging.log4j.LogManager;
@@ -17,12 +18,14 @@ import java.time.Duration;
 /**
  * Thread-safe WebDriver factory using ThreadLocal.
  * Supports Chrome, Firefox, and Edge with optional headless mode.
+ * Implicit wait is intentionally NOT set here — rely solely on WaitUtils explicit waits
+ * to avoid the combined-wait unpredictability documented in the Selenium FAQ.
  */
 public class DriverManager {
 
     private static final Logger log = LogManager.getLogger(DriverManager.class);
     private static final ThreadLocal<WebDriver> driverThread = new ThreadLocal<>();
-    private static final ConfigReader config = ConfigReader.getInstance();
+    private static final ConfigReader config = ConfigManager.getInstance();
 
     private DriverManager() {}
 
@@ -69,7 +72,6 @@ public class DriverManager {
         }
 
         if (config.windowMaximize()) driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(config.implicitWait()));
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(config.pageLoadTimeout()));
 
         driverThread.set(driver);
