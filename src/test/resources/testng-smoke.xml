@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="OrangeHRM Smoke Suite" parallel="false" verbose="1">
+
+    <parameter name="browser" value="chrome"/>
+
+    <listeners>
+        <listener class-name="com.orangehrm.framework.listeners.TestListener"/>
+    </listeners>
+
+    <test name="Smoke Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.orangehrm.tests.LoginTest"/>
+            <class name="com.orangehrm.tests.DashboardTest"/>
+            <class name="com.orangehrm.tests.EmployeeTest"/>
+            <class name="com.orangehrm.tests.LeaveTest"/>
+            <class name="com.orangehrm.tests.RecruitmentTest"/>
+        </classes>
+    </test>
+
+</suite>

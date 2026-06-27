@@ -1,0 +1,28 @@
+# Maven
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+screenshots/
+logs/
+reports/
+allure-results/
+allure-report/
+
+# Environment
+*.env
+.env
+
+# Local test data
+*.xlsx
+*.xls

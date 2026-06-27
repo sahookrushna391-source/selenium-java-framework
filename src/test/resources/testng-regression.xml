@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="OrangeHRM Regression Suite" parallel="methods" thread-count="3" verbose="1">
+
+    <parameter name="browser" value="chrome"/>
+
+    <listeners>
+        <listener class-name="com.orangehrm.framework.listeners.TestListener"/>
+    </listeners>
+
+    <test name="Login Tests">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.orangehrm.tests.LoginTest"/>
+        </classes>
+    </test>
+
+    <test name="Dashboard Tests">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.orangehrm.tests.DashboardTest"/>
+        </classes>
+    </test>
+
+    <test name="Employee (PIM) Tests">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.orangehrm.tests.EmployeeTest"/>
+        </classes>
+    </test>
+
+    <test name="Leave Tests">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.orangehrm.tests.LeaveTest"/>
+        </classes>
+    </test>
+
+    <test name="Recruitment Tests">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.orangehrm.tests.RecruitmentTest"/>
+        </classes>
+    </test>
+
+</suite>
